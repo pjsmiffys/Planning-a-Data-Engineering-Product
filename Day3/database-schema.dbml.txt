@@ -1,0 +1,56 @@
+database-schema.dbml
+
+Table Customers {
+  CustomerID int [pk, increment]
+  FirstName varchar(100)
+  LastName varchar(100)
+  Email varchar(255) [unique]
+  PhoneNumber varchar(50)
+  CreatedDate datetime
+}
+
+Table Customer_Addresses {
+  AddressID int [pk, increment]
+  CustomerID int
+  AddressLine1 varchar(255)
+  AddressLine2 varchar(255)
+  City varchar(100)
+  Postcode varchar(20)
+  Country varchar(100)
+}
+
+Table Categories {
+  CategoryID int [pk, increment]
+  CategoryName varchar(100)
+}
+
+Table Products {
+  ProductID int [pk, increment]
+  CategoryID int
+  ProductName varchar(255)
+  Description varchar(500)
+  Price decimal(10,2)
+  StockQuantity int
+}
+
+Table Orders {
+  OrderID int [pk, increment]
+  CustomerID int
+  OrderDate datetime
+  OrderStatus varchar(50)
+  TotalAmount decimal(10,2)
+}
+
+Table Order_Items {
+  OrderItemID int [pk, increment]
+  OrderID int
+  ProductID int
+  Quantity int
+  UnitPrice decimal(10,2)
+}
+
+Ref: Customer_Addresses.CustomerID > Customers.CustomerID
+Ref: Orders.CustomerID > Customers.CustomerID
+Ref: Products.CategoryID > Categories.CategoryID
+Ref: Order_Items.OrderID > Orders.OrderID
+Ref: Order_Items.ProductID > Products.ProductID
